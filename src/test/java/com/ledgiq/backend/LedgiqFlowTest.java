@@ -96,7 +96,7 @@ class LedgiqFlowTest {
     @Test
     void schemaIsMadeByFlywayWithRowLevelSecurity() {
         Integer versions = jdbc.queryForObject("select count(*) from ledgiq.flyway_schema_history where success and version is not null", Integer.class);
-        assertEquals(7, versions);
+        assertEquals(8, versions);
         Integer withoutRls = jdbc.queryForObject("""
                 select count(*) from pg_class c join pg_namespace n on n.oid = c.relnamespace
                 where n.nspname = 'ledgiq' and c.relkind = 'r' and not c.relrowsecurity""", Integer.class);

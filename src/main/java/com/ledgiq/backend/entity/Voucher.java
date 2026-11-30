@@ -93,6 +93,10 @@ public class Voucher {
     @Column(length = 4000)
     private String terms;
 
+    /** Text printed before the items on a quotation or invoice (a covering note, the scope of work...). */
+    @Column(length = 4000)
+    private String intro;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 10)
     private VoucherStatus status = VoucherStatus.POSTED;

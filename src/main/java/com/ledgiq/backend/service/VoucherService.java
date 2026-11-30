@@ -159,6 +159,7 @@ public class VoucherService {
         v.setReference(UserService.blank(req.reference()));
         v.setNarration(UserService.blank(req.narration()));
         v.setTerms(req.voucherClass().isTrade() ? UserService.blank(req.terms()) : null);
+        v.setIntro(req.voucherClass().isTrade() ? UserService.blank(req.intro()) : null);
         v.setStatus(VoucherStatus.POSTED);
         v.getLines().clear();
         return req.voucherClass().isTrade() ? buildTrade(brand, v, req, saving) : buildLedgerVoucher(brand, v, req);
@@ -472,7 +473,7 @@ public class VoucherService {
         return new VoucherView(v.getId(), v.getVoucherClass(), v.getVoucherNumber(), v.getVoucherDate(), v.getPartyLedgerId(),
                 party == null ? v.getPartyName() : party.getName(), party == null ? v.getPartyGstin() : party.getGstin(),
                 party == null ? v.getPartyAddress() : party.getAddress(), party == null ? v.getPartyPhone() : party.getPhone(),
-                v.getAccountLedgerId(), v.getPlaceOfSupply(), inter, v.getReference(), v.getNarration(), v.getTerms(),
+                v.getAccountLedgerId(), v.getPlaceOfSupply(), inter, v.getReference(), v.getNarration(), v.getTerms(), v.getIntro(),
                 v.getBillDiscountType(), v.getBillDiscountValue(), v.getBillDiscount(), v.getBillGstRate(), v.getStatus(),
                 v.getTaxableTotal(), cgst, sgst, igst, v.getTaxTotal(), v.getRoundOff(), v.getGrandTotal(),
                 Money.inWords(v.getGrandTotal()), lines, pv, v.getCreatedBy(), v.getCreatedAt(), v.getUpdatedAt(),

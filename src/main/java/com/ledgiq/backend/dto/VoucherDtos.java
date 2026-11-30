@@ -44,7 +44,8 @@ public final class VoucherDtos {
                                  @Size(max = 20, message = "The phone is at most 20 characters") String partyPhone,
                                  @Pattern(regexp = "^$|PCT|AMT", message = "The discount is PCT or AMT") String billDiscountType,
                                  BigDecimal billDiscountValue,
-                                 BigDecimal billGstRate) {
+                                 BigDecimal billGstRate,
+                                 @Size(max = 4000, message = "The text before the items is at most 4000 characters") String intro) {
 
         public VoucherRequest(VoucherClass voucherClass, LocalDate voucherDate, Long partyLedgerId, Long accountLedgerId,
                               String placeOfSupply, String reference, String narration, List<LineRequest> lines, Integer version) {
@@ -63,6 +64,14 @@ public final class VoucherDtos {
                               String terms, String partyName, String partyAddress, String partyGstin, String partyPhone) {
             this(voucherClass, voucherDate, partyLedgerId, accountLedgerId, placeOfSupply, reference, narration, lines, version, terms,
                     partyName, partyAddress, partyGstin, partyPhone, null, null, null);
+        }
+
+        public VoucherRequest(VoucherClass voucherClass, LocalDate voucherDate, Long partyLedgerId, Long accountLedgerId,
+                              String placeOfSupply, String reference, String narration, List<LineRequest> lines, Integer version,
+                              String terms, String partyName, String partyAddress, String partyGstin, String partyPhone,
+                              String billDiscountType, BigDecimal billDiscountValue, BigDecimal billGstRate) {
+            this(voucherClass, voucherDate, partyLedgerId, accountLedgerId, placeOfSupply, reference, narration, lines, version, terms,
+                    partyName, partyAddress, partyGstin, partyPhone, billDiscountType, billDiscountValue, billGstRate, null);
         }
     }
 
@@ -111,7 +120,7 @@ public final class VoucherDtos {
     public record VoucherView(Long id, VoucherClass voucherClass, String voucherNumber, LocalDate voucherDate,
                               Long partyLedgerId, String partyName, String partyGstin, String partyAddress, String partyPhone,
                               Long accountLedgerId, String placeOfSupply, boolean interState, String reference,
-                              String narration, String terms, String billDiscountType, BigDecimal billDiscountValue,
+                              String narration, String terms, String intro, String billDiscountType, BigDecimal billDiscountValue,
                               BigDecimal billDiscount, BigDecimal billGstRate, VoucherStatus status, BigDecimal taxableTotal, BigDecimal cgstTotal,
                               BigDecimal sgstTotal, BigDecimal igstTotal, BigDecimal taxTotal, BigDecimal roundOff,
                               BigDecimal grandTotal, String amountInWords, List<LineView> lines,
